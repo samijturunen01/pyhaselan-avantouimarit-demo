@@ -94,7 +94,7 @@ accordions + FAQ JSON-LD, rules migrated in full, English visitor section, water
 
 ## Current phase
 
-Phase 13 – deployment (see below).
+Phase 14 – deployed and verified 9.12.2026: GitHub Actions CI + Deploy green (152 browser tests in CI), live site checked with `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop` (80 passed, 3 skipped); `/jasenyys` 200, unknown URL 404, `noindex` + "Konseptidemo" present.
 
 ## Completed
 
@@ -135,4 +135,4 @@ Prompt.md §8. Details: `docs/ASSET_PROVENANCE.md`. No stock/AI photos.
 
 ## Next recommended action
 
-After deployment: verify the live site (`LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop`), then present the demo and `docs/REDESIGN_IMPROVEMENTS.pdf`.
+Present the demo and `docs/REDESIGN_IMPROVEMENTS.pdf` to the club; collect the confirmations listed in the report.
