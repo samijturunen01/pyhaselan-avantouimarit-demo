@@ -118,27 +118,29 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: 'Pyhäselän Avantouimarit ry',
+    // Y-tunnus from the association's own audited financial statements 2025–2026 (docs/CONTENT_SOURCES.md).
+    businessId: '1714164-3',
+    // Chair Hannu Melin – the number the association itself lists for urgent sauna matters.
+    phone: '040 773 5767',
+    email: 'avanto@paury.fi',
+    address: { street: 'Haapaniementie 51 a', postalCode: '80330', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu', 'Reijola', 'Pyhäselkä'],
+    sameAs: ['https://www.facebook.com/pyhaselanavantouimarit'],
+    schemaType: 'SportsClub',
   },
   seo: {
     titleTemplate: '%s | Pyhäselän Avantouimarit ry',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Pyhäselän Avantouimarit ry:n PAU-logo ja avannon portaat Pyhäselällä auringonnousussa',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-09',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +148,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['sofia-sans-condensed-latin-wght-normal', 'sofia-sans-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig

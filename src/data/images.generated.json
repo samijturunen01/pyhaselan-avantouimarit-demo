@@ -1,1 +1,424 @@
-{}
+{
+  "hero-avanto": {
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      560,
+      800,
+      1100,
+      1500,
+      1920,
+      2560
+    ],
+    "fallback": 800
+  },
+  "avanto-pakkaspaiva": {
+    "width": 1900,
+    "height": 1068,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400,
+      1900
+    ],
+    "fallback": 1000
+  },
+  "sauna-talviyo": {
+    "width": 1900,
+    "height": 1068,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400,
+      1900
+    ],
+    "fallback": 1000
+  },
+  "sauna-kyltti": {
+    "width": 1400,
+    "height": 787,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "sauna-kevatilta": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "laituri-kesailta": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "sauna-syksy": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "sauna-huurre": {
+    "width": 1900,
+    "height": 1069,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400,
+      1900
+    ],
+    "fallback": 1000
+  },
+  "avanto-yo": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "avanto-lumessa": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "saunan-kiuas": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      400,
+      640,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "defibrillaattori": {
+    "width": 900,
+    "height": 1200,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "sauna-jarvelta": {
+    "width": 1900,
+    "height": 921,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400,
+      1900
+    ],
+    "fallback": 1000
+  },
+  "kevat-narsissit": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "kevat-jaat": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "kesayo-pyhaselka": {
+    "width": 1900,
+    "height": 1425,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400,
+      1900
+    ],
+    "fallback": 1000
+  },
+  "pyyhkeet-kaiteella": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      400,
+      640,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "avanto-turvakyltti": {
+    "width": 1400,
+    "height": 787,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "keinu-lumessa": {
+    "width": 1400,
+    "height": 787,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "saunan-ovi-valot": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      400,
+      640,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "huurre-aurinko": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "kulkuvayla-yo": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      400,
+      640,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "lampomittari": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "syysilta-laituri": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "lokakuu-laituri": {
+    "width": 1400,
+    "height": 1050,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "pikkujoulut-terassi": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "pikkujoulut-avanto": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "jaahiihto-latukahvio": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "jaahiihto-hopeasaari": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "puutalkoot": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "puuvarasto": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "jasenrannekkeet": {
+    "width": 900,
+    "height": 1200,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "kesailta-terassi": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "kesailta-piha": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "sateenkaari": {
+    "width": 1400,
+    "height": 761,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "sauna-marraskuu": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  },
+  "liukastumisvaara": {
+    "width": 900,
+    "height": 1600,
+    "widths": [
+      400,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "auringonlasku-koivu": {
+    "width": 1400,
+    "height": 788,
+    "widths": [
+      480,
+      720,
+      1000,
+      1400
+    ],
+    "fallback": 1000
+  }
+}
