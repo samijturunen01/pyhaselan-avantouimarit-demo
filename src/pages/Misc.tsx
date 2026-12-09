@@ -29,7 +29,7 @@ export function RulesPage() {
           </p>
         }
       />
-      <div className="wrap grid gap-12 pt-16 lg:grid-cols-[16rem_1fr] lg:gap-16">
+      <div className="wrap grid gap-12 pt-16 pb-24 lg:grid-cols-[16rem_1fr] lg:gap-16">
         <nav aria-label="Sääntöjen pykälät" className="lg:sticky lg:top-28 lg:self-start">
           <ol className="grid gap-1 text-[0.98rem]">
             {rules.map((r) => (
@@ -90,7 +90,7 @@ export function GalleryPage() {
           </p>
         }
       />
-      <section className="wrap pt-14" aria-label="Kuvat">
+      <section className="wrap pt-14 pb-24" aria-label="Kuvat">
         <Gallery />
         <p className="mt-10 text-ink-soft">
           Lisää kuvia ja tuoreimmat kuulumiset seuran{' '}
@@ -123,7 +123,7 @@ export function NewsPage() {
           Seuraa Facebookissa
         </ExternalLink>
       </PageHeader>
-      <div className="wrap grid gap-10 pt-16 lg:grid-cols-[1fr_22rem] lg:gap-12">
+      <div className="wrap grid gap-10 pt-16 pb-24 lg:grid-cols-[1fr_22rem] lg:gap-12">
         <ol className="grid gap-6">
           {news.map((n) => (
             <li key={n.id} id={n.id} className="scroll-mt-28">
@@ -153,7 +153,7 @@ export function ContactPage() {
 
   return (
     <>
-      <header className="relative bg-night text-white on-dark">
+      <div className="relative bg-night text-white on-dark" data-page-header="">
         <div className="wrap py-12 sm:py-14">
           <Kicker className="text-ranneke">Yhteystiedot</Kicker>
           <h1 className="display-l mt-4">Ota yhteyttä seuraan</h1>
@@ -163,7 +163,7 @@ export function ContactPage() {
           <OpenStatus tone="dark" className="mt-5" />
         </div>
         <Wave className="block h-7 w-full sm:h-10" color="var(--color-snow)" thin="var(--color-ranneke)" />
-      </header>
+      </div>
 
       <section id="lomake" className="wrap scroll-mt-24 pt-12" aria-labelledby="lomake-heading">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
@@ -232,7 +232,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="wrap pt-20" aria-labelledby="tehtavat-heading">
+      <section className="wrap pt-20 pb-24" aria-labelledby="tehtavat-heading">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div>
             <h2 id="tehtavat-heading" className="display-m text-night">
@@ -282,7 +282,7 @@ export function PrivacyPage() {
   return (
     <>
       <PageHeader kicker="Tietosuoja" title="Tietosuojaseloste" lead={<p>Miten verkkosivujen yhteydenottolomakkeella lähetettyjä tietoja käsitellään.</p>} />
-      <div className="wrap pt-14">
+      <div className="wrap pt-14 pb-24">
         <PrivacyNotice
           forms={[contactForm]}
           fieldNames={['viestin aihe', 'nimi', 'sähköpostiosoite', 'puhelinnumero (vapaaehtoinen)', 'viesti']}

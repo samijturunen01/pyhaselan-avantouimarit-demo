@@ -2,6 +2,7 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Clock } from 'lucide-react'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
 import { seasons } from '../data/content'
+import { nb } from '../data/nb'
 import { Drop } from './brand'
 
 /**
@@ -31,7 +32,7 @@ export function SeasonSelector() {
 
   return (
     <div data-season-selector="">
-      <div role="tablist" aria-label="Vuodenajat" className="flex flex-wrap gap-2 sm:gap-3" onKeyDown={onKey}>
+      <div role="tablist" aria-label="Vuodenajat" className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:gap-3" onKeyDown={onKey}>
         {seasons.map((s, i) => {
           const selected = i === active
           return (
@@ -47,7 +48,7 @@ export function SeasonSelector() {
               aria-controls={`${base}-panel-${s.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
-              className={`min-h-12 rounded-full px-5 font-display text-[1.15rem] font-extrabold tracking-[0.04em] uppercase transition-colors sm:px-7 ${
+              className={`min-h-12 rounded-full px-2 font-display text-[1.02rem] sm:px-7 sm:text-[1.15rem] font-extrabold tracking-[0.04em] uppercase transition-colors sm:px-7 ${
                 selected ? 'bg-pau-blue text-white' : 'bg-white text-pau-blue ring-1 ring-frost hover:bg-ice'
               }`}
             >
@@ -76,20 +77,20 @@ export function SeasonSelector() {
                 <ResponsiveImage name={s.image} alt={s.alt} fill sizes="(min-width: 1280px) 40rem, (min-width: 1024px) 50vw, calc(100vw - 4.5rem)" imgClassName="h-full w-full object-cover" />
               </div>
               <div className="flex h-full flex-col">
-                <p className="kicker text-ranneke-deep">{s.months}</p>
+                <p className="kicker text-ranneke-deep">{nb(s.months)}</p>
                 <h3 className="mt-2 display-m text-night">{s.title}</h3>
-                <p className="mt-3 text-ink-soft">{s.text}</p>
+                <p className="mt-3 text-ink-soft">{nb(s.text)}</p>
                 <ul className="mt-5 grid gap-2">
                   {s.points.map((p) => (
                     <li key={p} className="flex gap-3">
                       <Drop className="mt-[0.4em] h-[0.85em] w-[0.65em] shrink-0 text-pau-blue" />
-                      <span>{p}</span>
+                      <span>{nb(p)}</span>
                     </li>
                   ))}
                 </ul>
                 <p className="mt-auto flex items-center gap-2.5 pt-6 font-display text-[1.15rem] font-bold text-night">
                   <Clock size={19} className="text-pau-green" aria-hidden="true" />
-                  Sauna auki {s.hours}
+                  Sauna auki {nb(s.hours)}
                 </p>
               </div>
             </div>

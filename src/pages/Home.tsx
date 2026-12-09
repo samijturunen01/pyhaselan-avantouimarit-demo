@@ -8,6 +8,7 @@ import { SeasonSelector } from '../components/SeasonSelector'
 import { ClosingCta, HoursCard, NewsCard, Reviews } from '../components/sections'
 import { ORG, prices, reviews } from '../data/content'
 import { news } from '../data/news'
+import { nb } from '../data/nb'
 
 const strengths = [
   {
@@ -53,7 +54,7 @@ export function HomePage() {
                   </span>
                   <div>
                     <h3 className="font-display text-[1.45rem] leading-tight font-extrabold text-night">{title}</h3>
-                    <p className="mt-1.5 text-ink-soft">{text}</p>
+                    <p className="mt-1.5 text-ink-soft">{nb(text)}</p>
                   </div>
                 </li>
               ))}

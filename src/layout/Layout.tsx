@@ -13,6 +13,7 @@ import { Logo, Wave } from '../components/brand'
 import { OpenStatus } from '../components/OpenStatus'
 import { directionsUrl, ORG } from '../data/content'
 import { hoursList } from '../data/hours'
+import { nb } from '../data/nb'
 
 /** Scroll reveals: positions come only from IntersectionObserver entries (speed rule). */
 function useReveal(pathname: string) {
@@ -128,7 +129,7 @@ export function Layout() {
             <ul className="mt-4 space-y-2">
               {hoursList.map((h) => (
                 <li key={h.label}>
-                  <span className="block text-white/80">{h.label}</span>
+                  <span className="block text-white/80">{nb(h.label)}</span>
                   <span className="font-semibold">
                     {h.days} <span className="num">klo {h.time}</span>
                   </span>
@@ -162,7 +163,7 @@ export function Layout() {
         <div className="border-t border-white/15">
           <div className="wrap flex flex-col gap-3 py-6 text-[0.95rem] text-white/80 md:flex-row md:flex-wrap md:items-center md:justify-between">
             <p>
-              © 2026 {ORG.name} · Y-tunnus {ORG.businessId}
+              © 2026 {ORG.name} · <span className="whitespace-nowrap">Y-tunnus {ORG.businessId}</span>
             </p>
             <PrivacyLink className="link" />
             <p>

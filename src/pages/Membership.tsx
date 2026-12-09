@@ -6,6 +6,7 @@ import { Drop, Kicker } from '../components/brand'
 import { FaqList, PageHeader } from '../components/sections'
 import { applications, ORG, prices } from '../data/content'
 import { membershipFaq } from '../data/faq'
+import { nb } from '../data/nb'
 
 const process = [
   { title: 'Täytä jäsenhakemus', text: 'Valitse jäsenlaji ja täytä hakemus seuran jäsenrekisterin lomakkeella. Tutustu ensin sääntöihin, saunaetikettiin ja turvallisuusohjeisiin.' },
@@ -73,8 +74,8 @@ export function MembershipPage() {
                 }`}
               >
                 <span className={`font-display text-[2.1rem] leading-none font-extrabold uppercase ${i === 0 ? 'text-white' : 'text-night'}`}>{a.label}</span>
-                <span className={`mt-3 ${i === 0 ? 'text-white/88' : 'text-ink-soft'}`}>{a.note}</span>
-                <span className={`mt-auto inline-flex items-center gap-2 pt-8 font-display text-[1.15rem] font-extrabold tracking-[0.04em] uppercase ${i === 0 ? 'text-ranneke' : 'text-green-ink'}`}>
+                <span className={`mt-3 ${i === 0 ? 'text-white/88' : 'text-ink-soft'}`}>{nb(a.note)}</span>
+                <span className={`mt-auto inline-flex items-center gap-2 pt-8 font-display text-[1.15rem] font-extrabold tracking-[0.04em] uppercase ${i === 0 ? 'text-white' : 'text-green-ink'}`}>
                   Täytä hakemus <ArrowUpRight size={20} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </ExternalLink>
@@ -111,7 +112,7 @@ export function MembershipPage() {
                 0{i + 1}
               </span>
               <h3 className="mt-2 font-display text-[1.5rem] leading-tight font-extrabold text-night">{s.title}</h3>
-              <p className="mt-2 text-ink-soft">{s.text}</p>
+              <p className="mt-2 text-ink-soft">{nb(s.text)}</p>
             </li>
           ))}
         </ol>
@@ -131,11 +132,11 @@ export function MembershipPage() {
             <p className="mt-4 text-ink-soft">{prices.seasonPayment}</p>
           </div>
           <div className="grid gap-6">
-            <div className="card overflow-x-auto p-6 sm:p-8">
-              <table className="w-full min-w-[22rem] text-left">
+            <div className="card p-5 sm:p-8">
+              <table className="w-full text-left">
                 <caption className="sr-only">Vuotuiset jäsenmaksut ja liittymismaksut</caption>
                 <thead>
-                  <tr className="border-b-2 border-pau-blue font-display text-[1.1rem] tracking-[0.04em] text-ink-soft uppercase">
+                  <tr className="border-b-2 border-pau-blue align-bottom font-display text-[0.95rem] leading-tight tracking-[0.04em] text-ink-soft uppercase sm:text-[1.1rem]">
                     <th scope="col" className="py-3 pr-4 font-bold">
                       Jäsenlaji
                     </th>
@@ -151,19 +152,30 @@ export function MembershipPage() {
                   {prices.membership.map((m) => (
                     <tr key={m.label} className="border-b border-frost">
                       <th scope="row" className="py-4 pr-4 font-semibold">
-                        {m.label}
+                        {nb(m.label)}
                       </th>
-                      <td className="py-4 pr-4 font-display text-[1.6rem] font-extrabold text-night">{m.fee}</td>
-                      <td className="py-4 font-display text-[1.6rem] font-extrabold text-night">{m.joining}</td>
+                      <td className="py-4 pr-4 font-display text-[1.35rem] font-extrabold text-night sm:text-[1.6rem]">{nb(m.fee)}</td>
+                      <td className="py-4 font-display text-[1.35rem] font-extrabold text-night sm:text-[1.6rem]">{nb(m.joining)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <div className="card overflow-x-auto p-6 sm:p-8">
+            <div className="card p-6 sm:p-8">
               <h3 className="font-display text-[1.4rem] font-extrabold text-night">Kesken kauden liittyvän ensimmäinen jäsenmaksu</h3>
               <p className="mt-1 text-[0.98rem] text-ink-soft">Liittymismaksu tulee lisäksi aikuisille ja opiskelijoille.</p>
-              <table className="mt-4 w-full min-w-[22rem] text-left">
+              <ul className="mt-4 divide-y divide-frost border-y border-frost sm:hidden">
+                {prices.joiningPeriods.map((p) => (
+                  <li key={p.period} className="py-3">
+                    <p className="font-semibold text-night">Liityttäessä {p.period}</p>
+                    <p className="mt-1 text-ink-soft">
+                      Aikuinen <strong className="text-night">{nb(p.adult)}</strong> · Opiskelija <strong className="text-night">{nb(p.student)}</strong> · Lapsi{' '}
+                      <strong className="text-night">{nb(p.child)}</strong>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <table className="mt-4 hidden w-full text-left sm:table">
                 <caption className="sr-only">Ensimmäisen kauden jäsenmaksu liittymiskuukauden mukaan</caption>
                 <thead>
                   <tr className="border-b-2 border-pau-blue font-display text-[1.05rem] tracking-[0.04em] text-ink-soft uppercase">
@@ -185,7 +197,7 @@ export function MembershipPage() {
                   {prices.joiningPeriods.map((p) => (
                     <tr key={p.period} className="border-b border-frost">
                       <th scope="row" className="py-3 pr-3 font-semibold">
-                        {p.period}
+                        {nb(p.period)}
                       </th>
                       <td className="py-3 pr-3 font-semibold text-night">{p.adult}</td>
                       <td className="py-3 pr-3 font-semibold text-night">{p.student}</td>
@@ -255,7 +267,7 @@ export function MembershipPage() {
         </div>
       </section>
 
-      <section className="wrap pt-24" aria-label="Hae jäseneksi">
+      <section className="wrap pt-24 pb-24" aria-label="Hae jäseneksi">
         <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-night p-8 text-white on-dark sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
             <Drop className="mt-2 h-8 w-6 shrink-0 text-ranneke" />

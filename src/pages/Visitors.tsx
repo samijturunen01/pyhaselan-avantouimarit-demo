@@ -8,6 +8,7 @@ import { OpenStatus } from '../components/OpenStatus'
 import { ClosingCta, FaqList, HoursCard, PageHeader, Reviews } from '../components/sections'
 import { directionsUrl, ORG, prices, reviews } from '../data/content'
 import { visitorFaq } from '../data/faq'
+import { nb } from '../data/nb'
 
 const steps = [
   {
@@ -82,7 +83,7 @@ export function VisitorsPage() {
                 {i + 1}
               </span>
               <h3 className="mt-4 font-display text-[1.5rem] leading-tight font-extrabold text-night">{s.title}</h3>
-              <p className="mt-2 text-ink-soft">{s.text}</p>
+              <p className="mt-2 text-ink-soft">{nb(s.text)}</p>
             </li>
           ))}
         </ol>
@@ -136,7 +137,7 @@ export function VisitorsPage() {
               PAU:n sauna ei ole kylpylä vaan seuran yhteinen paikka: jäsenet lämmittävät saunan, pitävät tilat siisteinä ja hoitavat käytännön työt itse. Siksi muutama
               asia kannattaa tietää etukäteen.
             </p>
-            <div className="relative mt-8 aspect-[4/5] max-w-sm overflow-hidden rounded-[50%] bg-ice">
+            <div className="relative mx-auto mt-8 aspect-[4/5] max-w-[14rem] overflow-hidden rounded-[50%] bg-ice sm:mx-0 sm:max-w-sm">
               <ResponsiveImage name="pyyhkeet-kaiteella" alt="Pyyhkeitä kuivumassa rantaan johtavan kulkuväylän kaiteella kesäiltana" fill sizes="(min-width: 1024px) 24rem, 80vw" imgClassName="h-full w-full object-cover" />
             </div>
           </div>
@@ -145,7 +146,7 @@ export function VisitorsPage() {
               <li key={title} className="card p-6" data-reveal="">
                 <Icon size={24} className="text-pau-blue" aria-hidden="true" />
                 <h3 className="mt-3 font-display text-[1.35rem] leading-tight font-extrabold text-night">{title}</h3>
-                <p className="mt-2 text-ink-soft">{text}</p>
+                <p className="mt-2 text-ink-soft">{nb(text)}</p>
               </li>
             ))}
           </ul>
@@ -224,6 +225,7 @@ export function VisitorsPage() {
 
       <ClosingCta
         location="visitors_closing"
+        secondary={{ to: '/jasenyys#jasenmaksut', label: 'Katso jäsenmaksut' }}
         title="Ihastuitko? Hae jäseneksi"
         text="Jäsenenä saunot koko uintikauden ilman vierasmaksuja. Jäsenmäärä on rajattu, joten hakemukset menevät jonoon – mitä aiemmin haet, sitä aiemmin olet vuorossa."
       />

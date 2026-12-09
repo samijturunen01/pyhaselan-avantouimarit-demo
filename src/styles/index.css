@@ -134,7 +134,7 @@
 /* ───────────── Design system – Pyhäselän Avantouimarit ry ───────────── */
 @layer base {
   html {
-    --header-offset: 4.5rem;
+    --header-offset: 5.125rem;
     background: var(--color-snow);
   }
   body {
@@ -173,7 +173,7 @@
     font-family: var(--font-display);
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(2.35rem, min(6.2vw, 10.5svh), 5.9rem);
+    font-size: clamp(2.35rem, min(6vw, 8.5svh), 5.6rem);
     line-height: 0.92;
     letter-spacing: -0.01em;
   }
@@ -284,9 +284,9 @@
   .prose-pau p + p { margin-top: 1rem; }
   .prose-pau h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; margin-top: 2.5rem; margin-bottom: 0.75rem; color: var(--color-night); }
   .prose-pau h3 { font-size: 1.35rem; font-weight: 750; margin-top: 1.75rem; margin-bottom: 0.4rem; }
-  .prose-pau ul { margin-top: 0.75rem; display: grid; gap: 0.45rem; }
-  .prose-pau ul > li { position: relative; padding-left: 1.6rem; }
-  .prose-pau ul > li::before {
+  .prose-pau ul, ul.drop-list { margin-top: 0.75rem; display: grid; gap: 0.55rem; }
+  .prose-pau ul > li, .drop-list > li { position: relative; padding-left: 1.6rem; }
+  .prose-pau ul > li::before, .drop-list > li::before {
     content: '';
     position: absolute;
     left: 0.15rem;

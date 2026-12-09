@@ -118,7 +118,7 @@ export function SafetyPage() {
               Kuluttajavirasto on laatinut ohjeet yhdessä Suomen Uimaopetus- ja Hengenpelastusliiton, Suomen Latu ry:n ja opetusministeriön kanssa.
             </p>
           </div>
-          <ul className="prose-pau grid gap-3">
+          <ul className="drop-list">
             {safetyRules.map((t) => (
               <li key={t}>{t}</li>
             ))}
@@ -134,7 +134,7 @@ export function SafetyPage() {
             <h2 id="etiketti-heading" className="display-l mt-4 text-night">
               Jotta jokaisen saunominen olisi viihtyisää
             </h2>
-            <ul className="prose-pau mt-8">
+            <ul className="drop-list mt-8">
               {etiquette.map((t) => (
                 <li key={t}>{t}</li>
               ))}

@@ -7,6 +7,7 @@ import { googleRating, googleReviewsUrl, type Review } from '../data/content'
 import type { Faq } from '../data/faq'
 import { hoursList } from '../data/hours'
 import { formatDate, type NewsItem } from '../data/news'
+import { nb } from '../data/nb'
 import { Drop, Kicker, Wave } from './brand'
 import { OpenStatus } from './OpenStatus'
 
@@ -28,7 +29,7 @@ export function PageHeader({
   children?: ReactNode
 }) {
   return (
-    <header className="relative overflow-hidden bg-night text-white on-dark">
+    <div className="relative overflow-hidden bg-night text-white on-dark" data-page-header="">
       <div className="wrap relative grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:py-20">
         <div className="relative z-10">
           <Kicker className="text-ranneke">{kicker}</Kicker>
@@ -48,7 +49,7 @@ export function PageHeader({
         ) : null}
       </div>
       <Wave className="block h-7 w-full text-snow sm:h-10" color="var(--color-snow)" thin="var(--color-ranneke)" />
-    </header>
+    </div>
   )
 }
 
@@ -68,7 +69,7 @@ export function HoursCard({ className = '', heading = 'Aukioloajat', as: H = 'h2
       <dl className="mt-5 divide-y divide-frost border-y border-frost">
         {hoursList.map((h) => (
           <div key={h.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-            <dt className="font-medium">{h.label}</dt>
+            <dt className="font-medium">{nb(h.label)}</dt>
             <dd className="font-display text-[1.25rem] font-bold text-night">
               {h.days} <span className="num">klo {h.time}</span>
             </dd>
@@ -101,7 +102,7 @@ export function FaqList({ items, className = '' }: { items: Faq[]; className?: s
               </svg>
             </span>
           </summary>
-          <p className="max-w-[68ch] pb-5 text-ink-soft">{f.answer}</p>
+          <p className="max-w-[68ch] pb-5 text-ink-soft">{nb(f.answer)}</p>
         </details>
       ))}
     </div>
@@ -176,13 +177,13 @@ export function NewsCard({ item, headingLevel = 3 }: { item: NewsItem; headingLe
       <div className="mt-3 space-y-3 text-ink-soft">
         {item.body.map((block, i) =>
           typeof block === 'string' ? (
-            <p key={i}>{block}</p>
+            <p key={i}>{nb(block)}</p>
           ) : (
             <ul key={i} className="grid gap-1.5">
               {block.list.map((li) => (
                 <li key={li} className="flex gap-2.5">
                   <Drop className="mt-[0.45em] h-[0.75em] w-[0.58em] shrink-0 text-pau-blue" />
-                  <span>{li}</span>
+                  <span>{nb(li)}</span>
                 </li>
               ))}
             </ul>
@@ -195,7 +196,17 @@ export function NewsCard({ item, headingLevel = 3 }: { item: NewsItem; headingLe
 
 /* ───────────── Closing call to action ───────────── */
 
-export function ClosingCta({ title, text, location }: { title: ReactNode; text: ReactNode; location: string }) {
+export function ClosingCta({
+  title,
+  text,
+  location,
+  secondary = { to: '/vieraille', label: 'Tule saunomaan vieraana' },
+}: {
+  title: ReactNode
+  text: ReactNode
+  location: string
+  secondary?: { to: string; label: string }
+}) {
   return (
     <section className="relative mt-24 overflow-hidden bg-pau-blue text-white on-dark" aria-labelledby={`cta-${location}`}>
       <Wave className="block h-8 w-full -scale-y-100 sm:h-11" color="var(--color-snow)" thin="var(--color-snow)" />
@@ -210,8 +221,8 @@ export function ClosingCta({ title, text, location }: { title: ReactNode; text: 
           <Link to="/jasenyys#hae" className="btn btn-primary" onClick={ctaClick(location, 'hae_jaseneksi')}>
             Hae jäseneksi <ArrowRight size={19} aria-hidden="true" />
           </Link>
-          <Link to="/vieraille" className="btn btn-light" onClick={ctaClick(location, 'vierailu')}>
-            Tule saunomaan vieraana
+          <Link to={secondary.to} className="btn btn-light" onClick={ctaClick(location, 'toissijainen')}>
+            {secondary.label}
           </Link>
         </div>
       </div>

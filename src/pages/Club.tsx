@@ -5,6 +5,7 @@ import { ResponsiveImage } from '../core/media/ResponsiveImage'
 import { Drop, Kicker, OvalPhoto } from '../components/brand'
 import { ClosingCta, PageHeader } from '../components/sections'
 import { board, history, nhkDocumentaryUrl, ORG } from '../data/content'
+import { nb } from '../data/nb'
 
 const figures = [
   { value: '1998', label: 'perustettu Reijolassa' },
@@ -74,7 +75,7 @@ export function ClubPage() {
                 <span className="absolute top-1.5 -left-[2.95rem] grid h-7 w-10 place-items-center rounded-[50%] border-[0.28rem] border-pau-blue bg-snow sm:-left-[3.45rem]" aria-hidden="true" />
                 <p className="font-display text-[1.25rem] font-extrabold text-pau-blue">{h.year}</p>
                 <h3 className="mt-1 font-display text-[1.7rem] leading-tight font-extrabold text-night">{h.title}</h3>
-                <p className="mt-2 max-w-[62ch] text-ink-soft">{h.text}</p>
+                <p className="mt-2 max-w-[62ch] text-ink-soft">{nb(h.text)}</p>
               </li>
             ))}
           </ol>
@@ -92,8 +93,8 @@ export function ClubPage() {
             <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
               {yearRound.map((y) => (
                 <li key={y.when} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                  <span className="font-display text-[1.2rem] font-extrabold text-ranneke uppercase">{y.when}</span>
-                  <span className="text-white/90">{y.what}</span>
+                  <span className="font-display text-[1.2rem] font-extrabold text-ranneke uppercase">{nb(y.when)}</span>
+                  <span className="text-white/90">{nb(y.what)}</span>
                 </li>
               ))}
             </ul>
