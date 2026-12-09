@@ -61,6 +61,10 @@ export const applications = [
 
 export const nhkDocumentaryUrl = 'https://vimeo.com/115593812'
 
+/** Pyhäselkä water temperature (Finnish Environment Institute, vesi.fi) – linked on the club's current site. */
+export const waterTemperatureUrl =
+  'https://www.vesi.fi/karttapalvelu/pikanakyma.html?suure=tw&jsonUrl=https://wwwi2.ymparisto.fi/i2/04/l043211001y/pikanakyma_tw.json&placename=Pyh%C3%A4selk%C3%A4'
+
 /* ─────────────── Prices (hinnasto 20.8.2026; vuosikokous 26.10.2026 – maksut ennallaan) ─────────────── */
 
 export const prices = {

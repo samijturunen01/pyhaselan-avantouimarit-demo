@@ -16,6 +16,9 @@ import { contactForm, topics, type TopicValue } from '../forms'
 
 /* ───────────── Säännöt ───────────── */
 
+/** A line may break after a slash in long compounds ("toiminnantarkastajien/tilintarkastajien"); no word is split. */
+const slash = (s: string) => s.replace(/\/(?=\p{L})/gu, '/​')
+
 export function RulesPage() {
   return (
     <>
@@ -29,13 +32,13 @@ export function RulesPage() {
           </p>
         }
       />
-      <div className="wrap grid gap-12 pt-16 pb-24 lg:grid-cols-[16rem_1fr] lg:gap-16">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 pt-16 pb-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="Sääntöjen pykälät" className="lg:sticky lg:top-28 lg:self-start">
           <ol className="grid gap-1 text-[0.98rem]">
             {rules.map((r) => (
               <li key={r.n}>
                 <Link to={`/seura/saannot#pykala-${r.n}`} className="flex min-h-10 items-center gap-2 rounded-lg px-2 text-ink-soft hover:bg-ice hover:text-pau-blue">
-                  <span className="w-6 font-display font-extrabold text-pau-blue">{r.n}.</span> {r.title}
+                  <span className="w-6 font-display font-extrabold text-pau-blue">{r.n}.</span> {slash(r.title)}
                 </Link>
               </li>
             ))}
@@ -45,15 +48,15 @@ export function RulesPage() {
           {rules.map((r) => (
             <section key={r.n} id={`pykala-${r.n}`} className="scroll-mt-28" aria-labelledby={`pykala-${r.n}-heading`}>
               <h2 id={`pykala-${r.n}-heading`}>
-                {r.n}. {r.title}
+                {r.n}. {slash(r.title)}
               </h2>
               {r.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>{slash(p)}</p>
               ))}
               {r.list ? (
                 <ul>
                   {r.list.map((li) => (
-                    <li key={li}>{li}</li>
+                    <li key={li}>{slash(li)}</li>
                   ))}
                 </ul>
               ) : null}

@@ -11,7 +11,7 @@ import { useDisclosure } from '../core/routing/useDisclosure'
 import { useStickyHeaderOffset } from '../core/routing/useStickyHeaderOffset'
 import { Logo, Wave } from '../components/brand'
 import { OpenStatus } from '../components/OpenStatus'
-import { directionsUrl, ORG } from '../data/content'
+import { directionsUrl, ORG, waterTemperatureUrl } from '../data/content'
 import { hoursList } from '../data/hours'
 import { nb } from '../data/nb'
 
@@ -120,6 +120,11 @@ export function Layout() {
               <p className="pt-2">
                 <ExternalLink href={directionsUrl} className="link">
                   Reittiohjeet
+                </ExternalLink>
+              </p>
+              <p>
+                <ExternalLink href={waterTemperatureUrl} className="link">
+                  Pyhäselän veden lämpötila
                 </ExternalLink>
               </p>
             </address>

@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
-import { Ban, Droplets, Footprints, KeyRound, Snowflake, Users } from 'lucide-react'
+import { Ban, Droplets, Thermometer, Footprints, KeyRound, Snowflake, Users } from 'lucide-react'
 import { ctaClick, ExternalLink } from '../core/media/links'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
 import { Drop, Kicker } from '../components/brand'
 import { MapCard } from '../components/MapCard'
 import { OpenStatus } from '../components/OpenStatus'
 import { ClosingCta, FaqList, HoursCard, PageHeader, Reviews } from '../components/sections'
-import { directionsUrl, ORG, prices, reviews } from '../data/content'
+import { directionsUrl, ORG, prices, reviews, waterTemperatureUrl } from '../data/content'
 import { visitorFaq } from '../data/faq'
 import { nb } from '../data/nb'
 
@@ -149,6 +149,16 @@ export function VisitorsPage() {
                 <p className="mt-2 text-ink-soft">{nb(text)}</p>
               </li>
             ))}
+            <li className="card p-6 sm:col-span-2" data-reveal="">
+              <Thermometer size={24} className="text-pau-blue" aria-hidden="true" />
+              <h3 className="mt-3 font-display text-[1.35rem] leading-tight font-extrabold text-night">Veden lämpötila</h3>
+              <p className="mt-2 text-ink-soft">
+                Pyhäselän veden lämpötilan ja sen ennusteen näet Suomen ympäristökeskuksen vesi.fi-palvelusta.{' '}
+                <ExternalLink href={waterTemperatureUrl} className="link">
+                  Katso Pyhäselän veden lämpötila
+                </ExternalLink>
+              </p>
+            </li>
           </ul>
         </div>
       </section>

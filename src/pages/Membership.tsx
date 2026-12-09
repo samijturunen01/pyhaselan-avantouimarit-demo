@@ -120,7 +120,7 @@ export function MembershipPage() {
 
       {/* Fees */}
       <section id="jasenmaksut" className="wrap pt-24" aria-labelledby="maksut-heading">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
           <div>
             <Kicker className="text-ranneke-deep">Hinnasto</Kicker>
             <h2 id="maksut-heading" className="display-l mt-4 text-night">
@@ -133,7 +133,18 @@ export function MembershipPage() {
           </div>
           <div className="grid gap-6">
             <div className="card p-5 sm:p-8">
-              <table className="w-full text-left">
+              <ul className="divide-y divide-frost border-y border-frost sm:hidden">
+                {prices.membership.map((m) => (
+                  <li key={m.label} className="flex items-baseline justify-between gap-4 py-3">
+                    <span className="font-semibold text-night">{nb(m.label)}</span>
+                    <span className="text-right text-ink-soft">
+                      <strong className="font-display text-[1.35rem] text-night">{nb(m.fee)}</strong> / kausi
+                      <span className="block text-[0.92rem]">liittymismaksu {m.joining === '–' ? 'ei peritä' : nb(m.joining)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <table className="hidden w-full text-left sm:table">
                 <caption className="sr-only">Vuotuiset jäsenmaksut ja liittymismaksut</caption>
                 <thead>
                   <tr className="border-b-2 border-pau-blue align-bottom font-display text-[0.95rem] leading-tight tracking-[0.04em] text-ink-soft uppercase sm:text-[1.1rem]">
